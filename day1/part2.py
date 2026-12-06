@@ -6,11 +6,7 @@ def solve() -> tuple[int, int]:
     with open("./input", "r", encoding="utf-8") as file:
         lines = [int(line.rstrip()) for line in file]
 
-    counts = Counter(lines)
-    most_common = prod(k for k, _ in counts.most_common(3))
-    least_common = prod(k for k, _ in counts.most_common()[:-4:-1])
-
-    return (most_common, least_common)
+    return prod(k for k, _ in Counter(lines).most_common()[:-4:-1])
 
 
 if __name__ == "__main__":

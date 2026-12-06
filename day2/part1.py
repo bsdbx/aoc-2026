@@ -11,13 +11,18 @@ def solve() -> int:
         "v": 5,
     }
 
-    total_distance = 6
+    total_distance = 0
+    prev = map[input[0]]
 
-    for i in range(1, len(input)):
-        cur, prev = map[input[i]], map[input[i - 1]]
-        total_distance += (
-            6 if cur == prev else (cur - prev if cur > prev else (6 - prev) + cur)
-        )
+    for color in input:
+        cur = map[color]
+        distance = cur - prev
+
+        if distance <= 0:
+            distance += 6
+
+        total_distance += distance
+        prev = cur
 
     return total_distance
 
